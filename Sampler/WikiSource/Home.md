@@ -12,8 +12,8 @@ for this repository.
 
 See [Getting started](Getting-started.md) to create and build a module.
 
-If your project uses GitVersion 5, see
-[Migrate a Sampler project from GitVersion 5 to 6](Migrate-to-GitVersion-6.md)
+If your project uses GitVersion 5 or 6, see
+[Upgrade to GitVersion 6 or 7](migrate-gitversion.md)
 to update your pipeline and keep your preview numbering.
 
 ## Working across related repositories

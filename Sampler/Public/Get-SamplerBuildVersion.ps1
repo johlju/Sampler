@@ -4,9 +4,10 @@
         Calculates or retrieves the version of the Repository.
 
     .DESCRIPTION
-        Uses an explicit version first, then GitVersion 5 or 6 if available.
-        For GitVersion 6, use the GitVersion.yml template to format the
-        informational version as a package version with optional metadata.
+        Uses an explicit version first, then GitVersion 5, 6 or 7 if available.
+        For GitVersion 6 or 7, configure assembly-informational-format to
+        return a package version with optional metadata. The current
+        GitVersion.yml template uses the GitVersion 7 layout.
         Without GitVersion, use the source manifest or default to 0.0.1.
 
     .PARAMETER ModuleManifestPath
@@ -71,7 +72,7 @@ function Get-SamplerBuildVersion
             }
             else
             {
-                # GitVersion 6 formats the package version. Split-ModuleVersion removes the metadata.
+                # GitVersion 6 and 7 format the package version. Split-ModuleVersion removes the metadata.
                 $ModuleVersion = $version.InformationalVersion
                 $baseVersion = $version.MajorMinorPatch
                 if ($baseVersion -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$')

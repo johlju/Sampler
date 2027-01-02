@@ -1,73 +1,78 @@
-# Migration guide: https://github.com/gaelcolas/Sampler/wiki/Migrate-to-GitVersion-6
+# Migration guide: https://github.com/gaelcolas/Sampler/wiki/migrate-gitversion
 
-# GitVersion 6 renamed ContinuousDelivery to ManualDeployment.
-# Use this mode to keep the same preview numbering as GitVersion 5.
-# Despite its name, this mode still allows automatic releases.
-mode: ManualDeployment
-next-version: 0.90.0
+# GitVersion uses these rules to determine the version from Git history.
+calculation:
+  # GitVersion 7 calls the old ContinuousDelivery mode ManualDeployment.
+  # Use this mode to keep the same preview numbering as GitVersion 5.
+  # Despite its name, this mode still allows automatic releases.
+  mode: ManualDeployment
+  next-version: 0.90.0
 
-# Choose how a commit marked "breaking" changes the version.
-# Leave one pair of rules active. To switch pairs, add # to the start of
-# both active lines and remove # from the other two lines.
+  # Choose how a commit marked "breaking" changes the version.
+  # Leave one pair of rules active. To switch pairs, add # to the start of
+  # both active lines and remove # from the other two lines.
 
-# Before 1.0, use this pair to increase the minor version.
-# For example, a breaking change takes 0.3.1 to 0.4.0.
-major-version-bump-message: '(?!)'
-minor-version-bump-message: '(adds?|features?|minor|breaking\schange|breaking|major)\b'
+  # Before 1.0, use this pair to increase the minor version.
+  # For example, a breaking change takes 0.3.1 to 0.4.0.
+  major-version-bump-message: '(?!)'
+  minor-version-bump-message: '(adds?|features?|minor|breaking\schange|breaking|major)\b'
 
-# After you tag v1.0.0, use this pair to increase the major version.
-# For example, a breaking change takes 1.2.3 to 2.0.0.
-# major-version-bump-message: '\s?(breaking|major|breaking\schange)'
-# minor-version-bump-message: '(adds?|features?|minor)\b'
+  # After you tag v1.0.0, use this pair to increase the major version.
+  # For example, a breaking change takes 1.2.3 to 2.0.0.
+  # major-version-bump-message: '\s?(breaking|major|breaking\schange)'
+  # minor-version-bump-message: '(adds?|features?|minor)\b'
 
-patch-version-bump-message: '\s?(fix|patch)'
-no-bump-message: '\+semver:\s?(none|skip)'
+  patch-version-bump-message: '\s?(fix|patch)'
+  no-bump-message: '\+semver:\s?(none|skip)'
 
-# GitVersion 6 no longer supplies the package version that Sampler used in
-# GitVersion 5. This format turns preview.9 into preview0009. Sampler removes
-# the + sign and everything after it before it creates the package.
-assembly-informational-format: '{MajorMinorPatch}{PreReleaseLabelWithDash:l}{PreReleaseNumber:D4}+Sha.{Sha}.Date.{CommitDate}'
-branches:
-  # GitVersion calls this rule main. Keep that name in source-branches too.
-  # If your default branch is called trunk, change only regex to ^trunk$.
-  main:
-    label: preview
-    regex: ^main$
+  branches:
+    # GitVersion calls this rule main. Keep that name in source-branches too.
+    # If your default branch is called trunk, change only regex to ^trunk$.
+    main:
+      label: preview
+      regex: ^main$
 
-  # Include the pull request number so each pull request has its own label.
-  # For example, pull request 42 gets the label PR42.
-  pull-request:
-    label: 'PR{Number}'
+    # Include the pull request number so each pull request has its own label.
+    # For example, pull request 42 gets the label PR42.
+    pull-request:
+      label: 'PR{Number}'
 
-  # Sampler uses a dash to separate the version number from the label.
-  # Use :c to remove extra dashes from the label. For example, GitVersion
-  # turns add-foo into AddFoo. The package uses lowercase, as in addfoo0001.
-  unknown:
-    label: '{BranchName:c}'
-  feature:
-    label: '{BranchName:c}'
-    increment: Minor
-    regex: ^f(eature(s)?)?[\/-](?<BranchName>.+)
-    source-branches: ['main']
-  hotfix:
-    label: fix
-    increment: Patch
-    regex: ^(hot)?fix(es)?[\/-]
-    source-branches: ['main']
+    # Sampler uses a dash to separate the version number from the label.
+    # Use :c to remove extra dashes from the label. For example, GitVersion
+    # turns add-foo into AddFoo. The package uses lowercase, as in addfoo0001.
+    unknown:
+      label: '{BranchName:c}'
+    feature:
+      label: '{BranchName:c}'
+      increment: Minor
+      regex: ^f(eature(s)?)?[\/-](?<BranchName>.+)
+      source-branches: ['main']
+    hotfix:
+      label: fix
+      increment: Patch
+      regex: ^(hot)?fix(es)?[\/-]
+      source-branches: ['main']
 
-ignore:
-  sha: []
-merge-message-formats: {}
+  ignore:
+    sha: []
+  merge-message-formats: {}
 
-# These examples match the rules under branches above.
-# Both [/-] and [\/-] match a slash or a dash in a branch name.
-# feature:
-#   label: '{BranchName:c}'
-#   increment: Minor
-#   regex: ^f(eature(s)?)?[/-](?<BranchName>.+)
-#   source-branches: ['main']
-# hotfix:
-#   label: fix
-#   increment: Patch
-#   regex: ^(hot)?fix(es)?[/-]
-#   source-branches: ['main']
+  # These examples match the rules under branches above.
+  # Both [/-] and [\/-] match a slash or a dash in a branch name.
+  # feature:
+  #   label: '{BranchName:c}'
+  #   increment: Minor
+  #   regex: ^f(eature(s)?)?[/-](?<BranchName>.+)
+  #   source-branches: ['main']
+  # hotfix:
+  #   label: fix
+  #   increment: Patch
+  #   regex: ^(hot)?fix(es)?[/-]
+  #   source-branches: ['main']
+
+# These settings control how GitVersion formats the version for Sampler.
+output:
+  # GitVersion 7 no longer supplies the package version that Sampler used in
+  # GitVersion 5. This format turns preview.9 into preview0009. Sampler removes
+  # the + sign and everything after it before it creates the package.
+  assembly-informational-format: '{MajorMinorPatch}{PreReleaseLabelNameWithDash:l}{PreReleaseNumber:D4}+Sha.{Sha}.Date.{CommitDate}'

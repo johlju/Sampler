@@ -9,17 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added GitVersion 6 support to `Get-SamplerBuildVersion`. Local and CI builds
-  read `InformationalVersion` with the format from the GitVersion template.
+- Added GitVersion 6 and 7 support to `Get-SamplerBuildVersion`. Local and CI builds
+  read `InformationalVersion` with a format configured in `GitVersion.yml`.
   Existing GitVersion 5 projects can keep their configuration
   ([#477](https://github.com/gaelcolas/Sampler/issues/477)).
-- Added a [GitVersion 6 migration guide](Sampler/WikiSource/Migrate-to-GitVersion-6.md)
+- Added a [GitVersion migration guide](Sampler/WikiSource/migrate-gitversion.md)
   with examples for existing projects.
 
 ### Changed
 
 - Updated Sampler and both Azure Pipelines templates to install the latest
-  stable GitVersion 6 release (`6.*`).
+  stable GitVersion 7 release (`7.*`). The new configuration uses
+  `calculation` and `output` sections and requires GitVersion 7.
   Generated pipelines fetch history and tags and let Sampler set the package
   version. GitVersion formats `preview.9` as `preview0009` and removes
   separators from feature branch labels. The template includes rules for

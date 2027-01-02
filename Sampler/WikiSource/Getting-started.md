@@ -205,12 +205,12 @@ messages, to try to determine the Major/Minor/Patch (semantic versioning) based
 on detected change (configurable in the file [`GitVersion.yml`](https://gitversion.net/docs/reference/configuration)
 that is part of your project).
 
-Sampler supports GitVersion 5 and 6. Use the same major version locally
-and in CI. New Azure pipelines install the latest stable GitVersion 6
-release with `--version 6.*`. Existing projects can keep their GitVersion 5
+Sampler supports GitVersion 5, 6 and 7. Use the same major version locally
+and in CI. New Azure pipelines install the latest stable GitVersion 7
+release with `--version 7.*`. Existing projects can keep their GitVersion 5 or 6
 configuration when they upgrade Sampler.
 
-See [Migrate a Sampler project from GitVersion 5 to 6](Migrate-to-GitVersion-6.md)
+See [Upgrade to GitVersion 6 or 7](migrate-gitversion.md)
 for before-and-after examples of `GitVersion.yml` and `azure-pipelines.yml`.
 The guide explains how to keep preview numbers in sequence and how to
 handle breaking changes before and after version 1.0.
@@ -1791,11 +1791,11 @@ project without a module.
 After the build, module tasks read the version from the built manifest.
 
 Sampler reads `NuGetVersionV2` from GitVersion 5 and `InformationalVersion`
-from GitVersion 6. With the GitVersion 6 template, the run number
+from GitVersion 6 and 7. With the GitVersion 7 template, the run number
 `1.2.3-preview.9+5` gives the package version `1.2.3-preview0009`.
 A stable tag such as `v1.2.3` gives `1.2.3`.
 
-See the [GitVersion 6 migration guide](Migrate-to-GitVersion-6.md)
+See the [GitVersion migration guide](migrate-gitversion.md)
 for the package format, branch labels and steps to verify the result.
 
 ### `OutputDirectory`

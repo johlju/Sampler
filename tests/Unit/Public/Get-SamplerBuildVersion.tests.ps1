@@ -141,7 +141,7 @@ Describe 'Get-SamplerBuildVersion' {
                 }
             }
 
-            Context 'When GitVersion 6 returns a stable or numbered version' -ForEach $mockGitVersionCases {
+            Context 'When GitVersion 6 or 7 returns a stable or numbered version' -ForEach $mockGitVersionCases {
                 BeforeAll {
                     Mock -CommandName gitversion -MockWith { $MockVersion }
                 }
